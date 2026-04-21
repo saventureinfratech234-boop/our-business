@@ -1,0 +1,247 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.services {
+  padding: 80px 10%;
+  background: linear-gradient(to right, #1e5799, #1fa39c);
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* TITLE */
+.services h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+/* HIDE RADIO */
+.services input {
+  display: none;
+}
+
+/* TABS */
+.service-tabs {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+  position: relative;
+}
+
+.service-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.service-tabs label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.service-tabs label i {
+  font-size: 14px;
+}
+
+.service-tabs label:hover {
+  background: #ffffff20;
+}
+
+/* ACTIVE TAB */
+#architecture:checked ~ .service-tabs label[for="architecture"],
+#construction:checked ~ .service-tabs label[for="construction"],
+#interior:checked ~ .service-tabs label[for="interior"],
+#financial:checked ~ .service-tabs label[for="financial"],
+#infra:checked ~ .service-tabs label[for="infra"],
+#marketing:checked ~ .service-tabs label[for="marketing"],
+#import:checked ~ .service-tabs label[for="import"],
+#renovation:checked ~ .service-tabs label[for="renovation"] {
+  color: #fff;
+  border-color: #ff4d4d;
+}
+
+/* CONTENT */
+.service-content .content-box {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.5s ease;
+}
+
+/* SHOW BASED ON RADIO */
+/* ACTIVE CONTENT */
+#architecture:checked ~ .service-content .content-box:nth-child(1),
+#construction:checked ~ .service-content .content-box:nth-child(2),
+#interior:checked ~ .service-content .content-box:nth-child(3),
+#financial:checked ~ .service-content .content-box:nth-child(4),
+#infra:checked ~ .service-content .content-box:nth-child(5),
+#marketing:checked ~ .service-content .content-box:nth-child(6),
+#import:checked ~ .service-content .content-box:nth-child(7),
+#renovation:checked ~ .service-content .content-box:nth-child(8) {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TEXT */
+.service-text {
+  flex: 1;
+}
+
+.service-text h3 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.service-text p {
+  line-height: 1.6;
+  font-size: 18px;
+  max-width: 500px;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 20px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.read-more:hover {
+    color: aqua;
+}
+
+/* IMAGE */
+.service-image {
+  flex: 1;
+  text-align:center;
+}
+
+.service-image img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 5px;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  width: 120px;
+  background: #ff4d4d;
+  border-radius: 5px;
+  transition: 0.4s ease;
+}
+
+/* MOVE INDICATOR */
+#architecture:checked ~ .service-tabs .tab-indicator { left: 0; }
+#construction:checked ~ .service-tabs .tab-indicator { left: 180px; }
+#interior:checked ~ .service-tabs .tab-indicator { left: 360px; }
+#financial:checked ~ .service-tabs .tab-indicator { left: 550px; }
+#infra:checked ~ .service-tabs .tab-indicator { left: 770px; }
+#marketing:checked ~ .service-tabs .tab-indicator { left: 970px; }
+#import:checked ~ .service-tabs .tab-indicator { left: 1180px; }
+#renovation:checked ~ .service-tabs .tab-indicator { left: 1360px; }
+
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+  /* SECTION */
+  .services {
+    padding: 40px 15px;
+  }
+
+  .services h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  /* TABS */
+  .service-tabs {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+
+  .service-tabs label {
+    flex: 0 0 auto;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .tab-indicator {
+    display: none;
+  }
+
+  /* 🔥 FIX CONTENT LAYOUT */
+  .service-content .content-box {
+    display: none;
+  }
+
+  #architecture:checked ~ .service-content .content-box:nth-child(1),
+  #construction:checked ~ .service-content .content-box:nth-child(2),
+  #interior:checked ~ .service-content .content-box:nth-child(3),
+  #financial:checked ~ .service-content .content-box:nth-child(4),
+  #infra:checked ~ .service-content .content-box:nth-child(5),
+  #marketing:checked ~ .service-content .content-box:nth-child(6),
+  #import:checked ~ .service-content .content-box:nth-child(7),
+  #renovation:checked ~ .service-content .content-box:nth-child(8) {
+    display: flex;
+    flex-direction: column;   /* ✅ FIXED */
+    gap: 20px;
+    text-align: center;
+  }
+
+  /* IMAGE */
+  .service-image {
+    order: -1;   /* ✅ Image on top (clean UX) */
+    text-align: center;
+  }
+
+  .service-image img {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 10px;
+  }
+
+  /* TEXT */
+  .service-text {
+    padding: 0 5px;
+  }
+
+  .service-text h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .service-text p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* BUTTON */
+  .read-more {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+}
